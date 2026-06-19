@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Drex Script Hub</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#020b2d;
+color:white;
+padding:20px;
+}
+
+.logo{
+font-size:55px;
+font-weight:bold;
+text-align:center;
+margin-top:40px;
+line-height:1;
+}
+
+.logo span{
+color:#3d7cff;
+}
+
+.subtitle{
+text-align:center;
+margin-top:20px;
+margin-bottom:30px;
+opacity:.8;
+}
+
+.card{
+background:#08183d;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:20px;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+.card img{
+width:100%;
+display:block;
+}
+
+.content{
+padding:15px;
+}
+
+.tag{
+display:inline-block;
+padding:8px 15px;
+border-radius:20px;
+background:#0d3d78;
+font-size:13px;
+margin-bottom:10px;
+}
+
+.game{
+font-size:30px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.desc{
+opacity:.8;
+margin-bottom:15px;
+}
+
+.btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+font-size:20px;
+font-weight:bold;
+color:white;
+cursor:pointer;
+background:linear-gradient(90deg,#2454ff,#25d8ff);
+}
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.7);
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.popup-box{
+background:#08183d;
+width:100%;
+max-width:450px;
+padding:20px;
+border-radius:20px;
+}
+
+.popup-title{
+font-size:30px;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.script-box{
+background:#0a1024;
+padding:15px;
+border-radius:10px;
+word-break:break-all;
+margin-bottom:15px;
+}
+
+.close{
+float:right;
+font-size:30px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo">
+Drex<span>Script</span><br>
+<span>Hub</span>
+</div>
+
+<p class="subtitle">
+Select a game below to view and copy scripts instantly.
+</p>
+
+<div class="card">
+<img src="https://via.placeholder.com/600x300">
+
+<div class="content">
+<div class="tag">SIMULATOR</div>
+
+<div class="game">🌱 Grow A Garden 2</div>
+
+<div class="desc">
+Auto farm, auto collect, speed hack and many more features.
+</div>
+
+<button class="btn" onclick="openScript()">
+Get Script
+</button>
+
+</div>
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-box">
+
+<span class="close" onclick="closeScript()">×</span>
+
+<div class="popup-title">
+🌱 Grow A Garden 2
+</div>
+
+<div class="script-box" id="script">
+loadstring(game:HttpGet("YOUR_SCRIPT_LINK"))()
+</div>
+
+<button class="btn" onclick="copyScript()">
+📋 Copy Script
+</button>
+
+</div>
+</div>
+
+<script>
+
+function openScript(){
+document.getElementById("popup").style.display="flex";
+}
+
+function closeScript(){
+document.getElementById("popup").style.display="none";
+}
+
+function copyScript(){
+const text =
+document.getElementById("script").innerText;
+
+navigator.clipboard.writeText(text);
+
+alert("Script copied!");
+}
+
+</script>
+
+</body>
+</html>
